@@ -149,8 +149,8 @@ function zoneRects(n){   // the tiles of zone n: ((y + 7) >> 5) x 8 + ((x + 7) >
   return out;
 }
 const mod=(a,n)=>(a%n+n)%n;
-const WRAP=new Set([0,0x1E,0x5F,0x8B]);   // maps whose edges can be crossed on foot or by ship: the World Map, Sunken Shrine 4F, Flying Fortress 3F, Earthgift Shrine Desert
-function copies(f,edge=false){   // the maps in WRAP wrap on both axes, as in play (checked in the emulator: World Map 28 Nov 2026, the others 30 Nov 2026):
+const WRAP=new Set([0,0x8B]);   // maps drawn wrapping: the World Map and Earthgift Shrine Desert (not Sunken Shrine 4F or Flying Fortress 3F, user, 1 Dec 2026)
+function copies(f,edge=false){   // the maps in WRAP wrap on both axes, as in play (checked in the emulator: World Map 28 Nov 2026, Earthgift Shrine Desert 30 Nov 2026):
   if(!WRAP.has(cur.id)){f();return;}    // f runs once per copy in view, with V set to that copy; edge adds the copies beside the view, whose text can reach into it
   const v=V,w=bmp.width*Z,h=bmp.height*Z,x0=mod(v.x,w)-w,y0=mod(v.y,h)-h,e=edge?1:0;
   for(let y=y0-e*h;y<cv.height+e*h;y+=h)for(let x=x0-e*w;x<cv.width+e*w;x+=w){V={x,y};f();}
